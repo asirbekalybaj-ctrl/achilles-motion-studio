@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Achilles Motion Studio</title>
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module" src="/app.js"></script></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 42 38" aria-hidden="true"><path d="M1 34 19 3h7L8 34Zm14 0L29 10l12 24h-8l-5-10-6 10Z"/></svg>Achilles <span>Motion Studio</span></div><small><b></b>On this computer</small></header>
+<main>
+<section class="top"><div><p class="eyebrow">MOTION CAPTURE &nbsp; / &nbsp; 01</p>
+<h1>Transfer a dance</h1></div>
+<p class="hint">One dancer, full body in view.<br>Choose a trusted, skinned character.</p></section>
+<div class="studio">
+<form id="inputs">
+<label class="file"><span>01 &nbsp; Dance video</span><strong id="videoName">Choose an MP4</strong><i>＋</i>
+<input type="file" id="videoFile" accept=".mp4" required></label>
+<label class="file"><span>02 &nbsp; Character</span><strong id="rigName">GLB, FBX or .blend</strong><i>＋</i>
+<input type="file" id="rigFile" accept=".glb,.fbx,.blend" required></label>
+<div class="row"><label for="fps">Timeline</label><select id="fps"><option>24</option><option>25</option><option selected>30</option><option>50</option><option>60</option></select><span>fps</span></div>
+<div class="row"><label for="smooth">Smoothing</label><output id="ms">38 ms</output></div>
+<input type="range" min="0" max="120" value="38" id="smooth">
+<button id="go">Transfer motion <span>↗</span></button>
+<button id="try" type="button">Load sample files</button>
+<p id="status" role="status">Up to 1 GiB combined. Local copies stay in your runs folder.</p>
+<div id="exports" hidden><a id="blend" download="dance.blend">Blender ↓</a><a id="glb" download="dance.glb">GLB ↓</a><a id="report" download="metrics.json">Metrics ↓</a></div>
+</form>
+<section class="preview">
+<div class="row"><h2 id="title">Sample transfer</h2><span id="mode">Pulse • 22 bones</span></div>
+<video id="sample" muted autoplay loop playsinline controls aria-label="Example dance transfer"></video>
+<div id="pair" hidden>
+<article><label>01 &nbsp; Source</label><video id="source" playsinline muted loop></video></article>
+<article><label>02 &nbsp; Character</label><div id="view"><span id="empty">3D preview</span></div></article>
+</div>
+<div id="transport" hidden><button type="button" id="play">Play</button><input id="seek" aria-label="Playback position" type="range" min="0" max="1" value="0" step=".001"><output id="time">0.00 s</output></div>
+</section>
+</div>
+<footer>LOCAL WORKSPACE <span>MP4 &nbsp; → &nbsp; POSE &nbsp; → &nbsp; BLENDER + GLB</span></footer>
+</main></body></html>
