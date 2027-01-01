@@ -1,0 +1,9 @@
+# CPython 3.12. Pose Full is in this wheel; no weights from other projects.
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+scipy==1.15.3
+protobuf==4.25.9
+jax==0.5.3
+jaxlib==0.5.3
+matplotlib==3.10.3

@@ -1,0 +1,7 @@
+{
+  "name": "achilles-motion-studio",
+  "private": true,
+  "version": "0.1.0",
+  "license": "MIT",
+  "dependencies": {"three": "0.180.0"}
+}
